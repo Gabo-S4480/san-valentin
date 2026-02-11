@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amorcito Kristy</title>
+    <style>
+        body {
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* EFECTO PASTEL EN EL TÍTULO */
+        .titulo-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin: 0;
+            position: relative;
+            z-index: 2;
+            /* Aquí la magia del degradado pastel */
+            background: linear-gradient(to right, #ffadad, #ffd6a5, #fdffb6, #9bf6ff, #ffc6ff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-pastel 4s linear infinite;
+        }
+
+        @keyframes gradient-pastel {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* CORAZONES PALPITANTES */
+        .corazon-palpitante {
+            position: absolute;
+            color: #ffadad;
+            animation: palpitar 1.5s infinite ease-in-out;
+            z-index: 1;
+        }
+
+        @keyframes palpitar {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        .c1 { top: -25px; left: -35px; font-size: 1.5rem; }
+        .c2 { top: -45px; right: 15px; font-size: 2rem; animation-delay: 0.3s; }
+        .c3 { bottom: -25px; left: 45px; font-size: 1.2rem; animation-delay: 0.6s; }
+        .c4 { bottom: -35px; right: -25px; font-size: 1.8rem; animation-delay: 0.9s; }
+
+        .container { text-align: center; position: relative; z-index: 1; }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        #siBtn { background-color: #b3e5fc; color: #333; }
+        #noBtn { background-color: #ffccbc; color: #333; }
+
+        .oculto { display: none; }
+
+        #mensajeFinal {
+            color: #ff8a80;
+            font-size: 1.5rem;
+            line-height: 1.6;
+            padding: 25px;
+            border: 2px dashed #fff9c4;
+            background-color: #fffde7;
+            border-radius: 15px;
+            max-width: 500px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .falling-element {
+            position: absolute;
+            top: -50px;
+            animation: fall linear infinite;
+            pointer-events: none;
+            font-size: 2.2rem;
+            z-index: 0;
+        }
+
+        @keyframes fall { to { transform: translateY(100vh); } }
+    </style>
+</head>
+<body>
+
+    <div id="pantallaPrincipal" class="container">
+        <div class="titulo-container">
+            <span class="corazon-palpitante c1">❤️</span>
+            <span class="corazon-palpitante c2">💖</span>
+            <h1>¿Quieres ser mi San Valentín, Kristy?</h1>
+            <span class="corazon-palpitante c3">💗</span>
+            <span class="corazon-palpitante c4">❤️</span>
+        </div>
+        
+        <div class="botones">
+            <button id="siBtn">Tí</button>
+            <button id="noBtn">Ño</button>
+        </div>
+    </div>
+
+    <div id="pantallaFinal" class="container oculto">
+        <div id="mensajeFinal">
+            <p>Muchas Gashas Mi Mollll! 💖</p>
+            <p>Nuestra cita será en la noche cuando salgas corazón.</p>
+            <p><strong>Te amo Muchísimo bebé.</strong></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        const siBtn = document.getElementById('siBtn');
+        const noBtn = document.getElementById('noBtn');
+        const pantallaPrincipal = document.getElementById('pantallaPrincipal');
+        const pantallaFinal = document.getElementById('pantallaFinal');
+
+        let escalaSi = 1;
+        let escalaNo = 1;
+
+        noBtn.addEventListener('click', () => {
+            escalaNo -= 0.2;
+            escalaSi += 0.5;
+            if (escalaNo <= 0.1) {
+                noBtn.style.display = 'none';
+            } else {
+                noBtn.style.transform = `scale(${escalaNo})`;
+            }
+            siBtn.style.transform = `scale(${escalaSi})`;
+        });
+
+        const pastelColors = ['#ffadad', '#ffd6a5', '#fdffb6', '#caffbf', '#9bf6ff', '#a0c4ff', '#bdb2ff', '#ffc6ff'];
+        const cuteElements = ['💖', '😻', '🐶', '🐾', '🍭'];
+
+        function createFallingElement() {
+            const element = document.createElement('span');
+            element.classList.add('falling-element');
+            element.innerHTML = cuteElements[Math.floor(Math.random() * cuteElements.length)];
+            element.style.left = `${Math.random() * 100}vw`;
+            element.style.animationDuration = `${Math.random() * 3 + 2}s`;
+            document.body.appendChild(element);
+            element.addEventListener('animationend', () => { element.remove(); });
+        }
+
+        siBtn.addEventListener('click', () => {
+            pantallaPrincipal.classList.add('oculto');
+            pantallaFinal.classList.remove('oculto');
+
+            let fallInterval = setInterval(createFallingElement, 150);
+
+            setTimeout(() => {
+                clearInterval(fallInterval);
+                confetti({
+                    particleCount: 200,
+                    spread: 180,
+                    startVelocity: 60,
+                    scalar: 1.2,
+                    shapes: ['heart'],
+                    colors: pastelColors,
+                    origin: { x: 0.5, y: 0.6 }
+                });
+            }, 5000);
+
+            confetti({
+                particleCount: 80,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: pastelColors,
+                shapes: ['heart']
+            });
+        });
+    </script>
+</body>
+</html>
